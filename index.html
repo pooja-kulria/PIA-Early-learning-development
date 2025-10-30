@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIA Early Learning Development</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .parallax-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        .parallax-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section:nth-child(even) {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: 1.8rem;
+            color: #34495e;
+            margin: 2rem 0 1rem;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .ways-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .way-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .way-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .way-card h4 {
+            font-size: 1.4rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .intro-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .language-importance {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .importance-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 5px solid #667eea;
+        }
+
+        .importance-card h4 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .educator-role {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+
+        .educator-role ul {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .educator-role li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .educator-role li::before {
+            content: '✓';
+            position: absolute;
+            left: 0.5rem;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .references {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 2rem;
+        }
+
+        .references h2 {
+            color: white;
+        }
+
+        .references h2::after {
+            background: white;
+        }
+
+        .reference-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .reference-item a {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .reference-item a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .content-section h2 {
+                font-size: 2rem;
+            }
+
+            th, td {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: white;
+            border-radius: 3px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                top: 10px;
+            }
+            100% {
+                opacity: 0;
+                top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="parallax-section">
+        <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1600');"></div>
+        <div class="parallax-overlay"></div>
+        <div class="hero-content">
+            <h1>PIA Early Learning Development</h1>
+            <p>Nurturing Young Minds Through Language and Play</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="intro-section">
+        <p>Language development is the journey we go on as we learn to communicate with those around us. Language is the sounds we make in a particular order and manner so that others can understand our message.</p>
+    </div>
+
+    <!-- Three Simple Ways -->
+    <div class="content-section">
+        <h2>Three Simple Ways to Support Early Language Development</h2>
+        <div class="ways-list">
+            <div class="way-card">
+                <h4>1. Engage in Everyday Conversations</h4>
+                <p>Talking to children throughout daily routines, such as mealtimes or play, helps build their vocabulary and understanding. Describing what you are doing and naming objects in the environment allows children to connect words with real experiences.</p>
+            </div>
+            <div class="way-card">
+                <h4>2. Read and Sing Regularly</h4>
+                <p>Reading picture books and singing songs or rhymes are enjoyable ways to promote language learning. These activities expose children to new words, sounds, and sentence patterns, while repetition helps them remember and use language more confidently.</p>
+            </div>
+            <div class="way-card">
+                <h4>3. Respond and Encourage Communication</h4>
+                <p>When children try to communicate through sounds, gestures, or simple words, responding positively and expanding on what they say encourages them to keep trying. This supports turn-taking and helps them understand how conversations work.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development 0-3 Years -->
+    <div class="content-section">
+        <h2>Children's Development from Birth to Three Years</h2>
+        <p>In the first three years, children grow and learn very quickly. Their brains get much bigger, and they start to move and control their bodies better. They learn to crawl, stand, walk, and then run. During this time, they also start to talk, understand words, and show their feelings.</p>
+        <p>Because children change so fast, it can sometimes be hard to know if their behaviour is just part of normal growth or if there might be a small delay, like when a baby is born early.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Age Range</th>
+                        <th>Developmental Experiences and Capabilities</th>
+                        <th>Ways Adults Can Support Development</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Birth to 12 months</strong></td>
+                        <td>Babies begin to recognise familiar faces, voices, and sounds. They respond to touch, make eye contact, smile, and start to reach for and hold objects.</td>
+                        <td>Talk and sing to babies often, make eye contact, and comfort them when they cry. Provide safe toys to explore and spend time interacting closely.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 to 2 years</strong></td>
+                        <td>Toddlers start walking and using simple words. They begin to show emotions, copy adult actions, and explore their environment with curiosity.</td>
+                        <td>Encourage safe movement and play. Talk about daily activities, name objects, and offer praise for their efforts. Stay calm and supportive when they express frustration.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2 to 3 years</strong></td>
+                        <td>Children begin to speak in short sentences, play with others, and show independence by wanting to do things on their own. They start to follow simple instructions and routines.</td>
+                        <td>Read stories together, listen and respond to their communication, and guide them with patience. Offer simple choices to support their confidence and independence.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Parallax Break -->
+    <div class="parallax-section" style="height: 50vh;">
+        <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=1600');"></div>
+        <div class="parallax-overlay" style="background: rgba(102, 126, 234, 0.7);"></div>
+    </div>
+
+    <!-- Development 3-5 Years -->
+    <div class="content-section">
+        <h2>Development from Three to Five Years</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Age Range</th>
+                        <th>Developmental Experiences and Capabilities</th>
+                        <th>Ways Adults Can Support Development</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>3 to 4 years</strong></td>
+                        <td>Children begin to speak in longer sentences and can tell simple stories. They enjoy playing with others, learning to share and take turns. Their balance and coordination improve, and they can dress themselves with little help.</td>
+                        <td>Encourage conversation and storytelling. Provide opportunities for group play and creative activities like drawing or building. Offer gentle guidance and praise to support independence.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4 to 5 years</strong></td>
+                        <td>Children become more social and imaginative in their play. They can follow simple rules, count a few numbers, and recognise some letters and shapes. They can hop, run, and climb with better control.</td>
+                        <td>Read books together, ask open-ended questions, and involve them in daily routines. Support imaginative play and give positive feedback to build confidence and learning.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Oral Language -->
+    <div class="content-section">
+        <h2>Oral Language in Early Childhood</h2>
+        
+        <h3>What Is Oral Language?</h3>
+        <p>Oral language is how young children use spoken words to communicate. It includes listening, speaking, and understanding what others say. Children develop these skills by talking, listening, and joining conversations. Oral language helps them express their thoughts, build relationships, and get ready for reading and writing.</p>
+
+        <h3>Why Oral Language Is Important</h3>
+        <div class="language-importance">
+            <div class="importance-card">
+                <h4>Express Feelings</h4>
+                <p>Helps children express their feelings and ideas clearly</p>
+            </div>
+            <div class="importance-card">
+                <h4>Build Relationships</h4>
+                <p>Enables communication with others and making friends</p>
+            </div>
+            <div class="importance-card">
+                <h4>Foundation for Literacy</h4>
+                <p>Lays the foundation for learning to read and write</p>
+            </div>
+            <div class="importance-card">
+                <h4>School Readiness</h4>
+                <p>Builds confidence and readiness to learn in school</p>
+            </div>
+        </div>
+
+        <h3>Learning to Listen</h3>
+        <p>Children develop listening skills by paying attention to sounds, words, and instructions. Listening helps them understand what others are saying, follow directions, and join in conversations.</p>
+
+        <h3>Learning to Speak</h3>
+        <p>Children learn to speak by hearing words, practicing sounds, and trying to express their thoughts and feelings. Speaking skills grow as they use words to communicate with adults and other children.</p>
+    </div>
+
+    <!-- Parallax Break -->
+    <div class="parallax-section" style="height: 50vh;">
+        <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?w=1600');"></div>
+        <div class="parallax-overlay" style="background: rgba(245, 147, 251, 0.7);"></div>
+    </div>
+
+    <!-- Role of Educator -->
+    <div class="content-section">
+        <div class="educator-role">
+            <h2 style="color: white;">Role of the Early Educator</h2>
+            <p>Early educators support children's listening and speaking skills by talking with them, reading stories, singing songs, and encouraging conversations. They provide a safe and supportive environment where children feel confident to express themselves. Educators also model correct language, listen carefully, and give children opportunities to practice speaking in different situations.</p>
+        </div>
+
+        <h2 style="margin-top: 4rem;">How Educators Teach in Early Childhood</h2>
+        <p>Educators teach young children through play and everyday experiences. Learning at this age is fun and active, not just sitting and listening.</p>
+        
+        <div class="ways-list">
+            <div class="way-card">
+                <h4>Exploration and Play</h4>
+                <p>Letting children explore and play with different toys and materials to discover and learn.</p>
+            </div>
+            <div class="way-card">
+                <h4>Communication</h4>
+                <p>Talking and listening to them, asking questions, and encouraging them to share ideas.</p>
+            </div>
+            <div class="way-card">
+                <h4>Language Activities</h4>
+                <p>Reading stories, singing songs, and using rhymes to build language skills.</p>
+            </div>
+            <div class="way-card">
+                <h4>Modeling Behavior</h4>
+                <p>Showing good behaviour, like sharing and being kind, so children can learn from example.</p>
+            </div>
+            <div class="way-card">
+                <h4>Independence</h4>
+                <p>Encouraging children to try new things and do simple tasks by themselves.</p>
+            </div>
+            <div class="way-card">
+                <h4>Safe Environment</h4>
+                <p>Creating a safe, caring space where children can grow, make friends, and build confidence.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="content-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <h2 style="color: white;">Conclusion</h2>
+        <h2 style="color: white;" class="no-after"></h2>
+        <p style="text-align: center; font-size: 1.2rem; max-width: 900px; margin: 0 auto;">When educators create safe places for children to live and play in, synchronicity between their bodies and minds is promoted, readying them to learn and grow. Receptive and expressive language skills have the best opportunity to blossom when they can be explored in language-rich environments overflowing with imagination, conversation and the sharing of ideas.</p>
+    </div>
+
+    <!-- References -->
+    <div class="references">
+        <h2>References</h2>
+        <div class="reference-item">
+            <p><strong>Soper, R. (2023).</strong> EARLY LANGUAGE DEVELOPMENT. <a href="https://learninghub.earlychildhoodaustralia.org.au/wp-content/uploads/2023/02/ISP-Resource-Early-Language-Development-FA-web.pdf" target="_blank">https://learninghub.earlychildhoodaustralia.org.au/wp-content/uploads/2023/02/ISP-Resource-Early-Language-Development-FA-web.pdf</a></p>
+        </div>
+        <div class="reference-item">
+            <p><strong>Emerging Minds. (2024, January).</strong> Child development: Infants and toddlers (0-3 years). Emerging Minds. <a href="https://emergingminds.com.au/resources/child-development-infants-and-toddlers-0-3-years-old/" target="_blank">https://emergingminds.com.au/resources/child-development-infants-and-toddlers-0-3-years-old/</a></p>
+        </div>
+        <div class="reference-item">
+            <p><strong>Child's development 3 to 5 years | StartingBlocks.gov.au. (2025).</strong> Startingblocks.gov.au. <a href="https://startingblocks.gov.au/resources/your-childs-development/your-childs-development-3-to-5-years" target="_blank">https://startingblocks.gov.au/resources/your-childs-development/your-childs-development-3-to-5-years</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth parallax scrolling effect
+        window.addEventListener('scroll', function() {
+            const parallaxElements = document.querySelectorAll('.parallax-bg');
+            const scrolled = window.pageYOffset;
+
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Fade in elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.way-card, .importance-card, .table-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
